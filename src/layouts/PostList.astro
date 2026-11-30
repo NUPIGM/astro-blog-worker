@@ -1,13 +1,17 @@
 ---
+import type { CollectionEntry } from "astro:content";
 import Button from "@/components/Button.astro";
 import Subtitle from "@/components/Subtitle.astro";
-import type { CollectionEntry } from "astro:content";
 
 const { posts } = Astro.props;
 const tags: Array<[string, number]> = [
   ...posts
     .flatMap((article: CollectionEntry<"blog">) => article.data.tags ?? [])
-    .reduce((acc, e) => acc.set(e, (acc.get(e) || 0) + 1), new Map()),
+    .reduce(
+      (acc: Map<string, number>, e: string) =>
+        acc.set(e, (acc.get(e) || 0) + 1),
+      new Map<string, number>(),
+    ),
 ].sort((a, b) => {
   return b[1] - a[1];
 });
@@ -34,6 +38,8 @@ const subtitle = `共 ${posts.length} 篇文章`;
       >
         {article.data.title}
       </a>
+      
+      <p class="text-gray-800 bg-gray-200 opacity-15">{article.data.description}</p>
     </article>
   ))}
 </main>

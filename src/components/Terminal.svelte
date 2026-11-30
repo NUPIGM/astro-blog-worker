@@ -12,14 +12,8 @@
   let value = $state("");
   let history = $state([]);
   let hIndex = $state(0);
-  let copied = $state(false);
   let seq = $state(4);
-  let logEl = $state(null);
-  let inputEl = $state(null);
 
-  const reduced =
-    typeof window !== "undefined" &&
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   // ── 2. 工具：转义 + 追加一行 ───────────────────────────────
   function esc(s) {
@@ -45,6 +39,8 @@
     index: "/",
     home: "/",
     posts: "/posts/",
+    guestbook: "/guestbook/",
+    about: "/about/",
   };
 
   const COMMANDS = {
