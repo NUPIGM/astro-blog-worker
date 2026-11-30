@@ -1,11 +1,12 @@
 ---
 import About from "@/layouts/About.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
+import type { Seo } from "@/types/seo";
 
 const seo = {
     title: "关于我",
     detailedDescription: "我是 NUPIGM, 我想把我收藏过好玩、好用、好看的分享在这里。"
-};
+} satisfies Seo;
 
 ---
 

@@ -1,5 +1,6 @@
 ---
 import Button from "./Button.astro";
+import Terminal from "@/components/Terminal.svelte";
 
 const nav = [
     { name: "博文", href: "/posts/" },
@@ -9,10 +10,11 @@ const nav = [
 ---
 
 <header class="relative flex justify-between items-center mx-auto h-16 bg-[#05293D]/45">
+    <!-- Logo -->
     <div class="flex items-center">
         <a href="/" class="group flex flex-col gap-2">
             <span
-                class="font-['Press_Start_2P',monospace] text-[20px] leading-none text-[#EAFBFF]
+                class="text-[20px] leading-none text-[#EAFBFF]
            transition-colors duration-100 ease-[steps(3,end)] group-hover:text-white"
             >
                 have a fish oO
@@ -25,6 +27,9 @@ const nav = [
             </span>
         </a> <i class="hidden md:inline hero-webp sm"></i>
     </div>
+    <Terminal client:load/>    
+
+    <!-- 导航菜单 -->
     <button
         id="menu-toggle"
         type="button"

@@ -2,18 +2,19 @@
 import { AUTHOR, REGION } from "@/consts";
 
 const {
-    title= "🫧泡泡鱼",
+    title= "🫧🫧🐠",
     detailedDescription="个人分享博客，记录生活点滴，分享技术经验。",
     image="/images/pixel_fish.webp",
     keywords = ["Astro", "博客", "个人网站", "泡泡鱼博客", "泡泡鱼个人网站", "泡泡鱼技术分享"],
     theme = "light",
-    noindex = false
+    noindex = true
 } = Astro.props;
 
 const name = AUTHOR;
 const city = REGION;
 const url = new URL(Astro.url.pathname, Astro.site).toString();
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const faviconUrl ="/favicon.ico"
 ---
 
 <meta charset="UTF-8">
@@ -34,8 +35,8 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 <link rel="canonical" href={canonicalURL}>
 
 <!-- Favicon -->
-<link rel="icon" href="/favicon.ico" type="image/x-icon">
-<link rel="apple-touch-icon" href="/favicon.jpeg">
+<link rel="icon" href={faviconUrl} type="image/x-icon">
+<link rel="apple-touch-icon" href={faviconUrl}>
 
 <!-- Preload critical assets -->
 <link rel="preload" as="image" href={image}>

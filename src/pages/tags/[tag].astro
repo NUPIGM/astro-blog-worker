@@ -16,11 +16,13 @@ const { tag } = Astro.props as { tag: string };
 const posts = (await getCollection("blog"))
     .filter((article) => article.data.tags?.includes(tag))
     .sort((a, b) => new Date(b.data.pubDate).valueOf() - new Date(a.data.pubDate).valueOf());
+const seo: SeoType = {
+    title: tag,
+    detailedDescription: `标签「${tag}」下的全部文章，共 ${posts.length} 篇`,
+    keywords: [tag, "标签", "文章列表"],
+} ;
 ---
 
-<BaseLayout
-    title={`标签：${tag}`}
-    description={`标签「${tag}」下的全部文章，共 ${posts.length} 篇`}
->
+<BaseLayout seo={seo}>
     <PostList posts={posts} />
 </BaseLayout>

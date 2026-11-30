@@ -16,6 +16,7 @@
       "**/*.mjs",
       "**/*.cjs",
       "**/*.astro",
+      "**/*.svelte",
       "**/*.css",
       "**/*.json",
       "**/*.jsonc",
@@ -81,6 +82,16 @@
           "correctness": {
             "noUnusedVariables": "off",
             "noUnusedImports": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["**/*.d.ts"],
+      "linter": {
+        "rules": {
+          "correctness": {
+            "noUnusedVariables": "off"
           }
         }
       }

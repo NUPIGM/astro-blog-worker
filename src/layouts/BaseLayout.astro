@@ -5,8 +5,8 @@ import Footer from "@/components/Footer.astro";
 import Header from "@/components/Header.astro";
 import Seo from "@/components/Seo.astro";
 
-const { seo } = Astro.props;
-const { title, detailedDescription, image, keywords, theme, noindex } = seo || {};
+const { seo } = Astro.props as { seo: SeoType };
+const { title, detailedDescription, image, keywords, theme, noindex } = seo;
 ---
 
 <html lang="zh-CN">

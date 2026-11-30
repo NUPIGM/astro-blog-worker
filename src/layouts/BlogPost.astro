@@ -6,23 +6,24 @@ import BaseLayout from "./BaseLayout.astro";
 type Props = CollectionEntry<"blog">["data"];
 
 const { title, description, pubDate } = Astro.props;
-const navItems = [
-    { label: "博文", href: "/posts/" },
-    { label: "分享", href: Astro.url.toString() }
-];
+
+const seo: SeoType = {
+    title,
+    detailedDescription: description
+};
 ---
 
-<BaseLayout title={title} description={description} navItems={navItems} count={0} tags={["tags"]}>
+<BaseLayout {seo}>
     <!-- 版主 -->
     <main class="flex-1 pt-4 pb-4">
         <p class=" text-muted-foreground max-w-[90%] mb-6">
-            {description}
+            {title}
         </p>
 
         <!-- 正文排版由 Starwind Prose 组件接管（替代 @tailwindcss/typography 的 .prose） -->
-     
-            <slot />
-      
+
+        <slot />
+
         <br>
         <br>
         <div
