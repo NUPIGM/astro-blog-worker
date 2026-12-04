@@ -1,11 +1,12 @@
 ---
-import Button from "./Button.astro";
 import Terminal from "@/components/Terminal.svelte";
+import Button from "./Button.astro";
 
 const nav = [
     { name: "博文", href: "/posts/" },
     { name: "友链", href: "/guestbook/" },
-    { name: "关于", href: "/about/" }
+    { name: "关于", href: "/about/" },
+    { name: "工具", href: "https://tool.xn--ci8h.cc.cd/" }
 ];
 ---
 
@@ -14,20 +15,18 @@ const nav = [
     <div class="flex items-center">
         <a href="/" class="group flex flex-col gap-2">
             <span
-                class="text-[20px] leading-none text-[#EAFBFF]
-           transition-colors duration-100 ease-[steps(3,end)] group-hover:text-white"
+                class="text-[20px] leading-none text-[#EAFBFF] transition-colors duration-100 ease-[steps(3,end)] group-hover:text-white"
             >
                 have a fish oO
             </span>
             <span
-                class=" text-[14px] leading-none text-[#BFE9F5]
-           transition-colors duration-100 ease-[steps(3,end)] group-hover:text-[#EAFBFF]"
+                class="text-[14px] leading-none text-[#BFE9F5] transition-colors duration-100 ease-[steps(3,end)] group-hover:text-[#EAFBFF]"
             >
                 · 一条鱼的笔记本
             </span>
         </a> <i class="hidden md:inline hero-webp sm"></i>
     </div>
-    <Terminal client:load/>    
+    <Terminal client:load />
 
     <!-- 导航菜单 -->
     <button

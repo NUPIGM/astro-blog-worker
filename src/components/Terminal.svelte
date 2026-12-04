@@ -136,7 +136,7 @@
 
 <!-- 命令行 -->
 <div
-  class="relative flex items-center rounded-md border border-slate-400/60 bg-[#1c222b] px-3 py-2 font-mono text-sm shadow-[0_2px_6px_rgba(0,0,0,0.35)]"
+  class="relative flex items-center rounded-md border border-gray-200/60  px-3 py-2 font-mono text-sm "
 >
   <span class="mr-2 text-[#5fd38d]">$</span>
   <input
@@ -149,6 +149,6 @@
         spellcheck="false"
         aria-label="输入命令，按回车执行"
     placeholder="输入命令..."
-    class="w-full bg-transparent text-slate-100 placeholder-slate-500 outline-none caret-slate-100"
+    class="w-full bg-transparent text-slate-100 placeholder-slate-800 outline-none caret-slate-100"
   />
 </div>
